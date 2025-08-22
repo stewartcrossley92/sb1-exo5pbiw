@@ -1,0 +1,151 @@
+{% comment %}
+  The content for the index template is in the index.json template file.
+  Change the order and type of sections by updating the order in the template file.
+{% endcomment %}
+
+{%- paginate collections.all.products by 12 -%}
+  <div class="seasonal-hero">
+    <div class="seasonal-hero__content">
+      <h1 class="seasonal-hero__title">
+        Seasonal
+        <span class="seasonal-hero__accent">Collections</span>
+      </h1>
+      <p class="seasonal-hero__description">
+        Discover the perfect products for every season. From spring gardens to winter warmth, 
+        find exactly what you need all year round.
+      </p>
+      <div class="seasonal-hero__buttons">
+        <a href="{{ collections.all.url }}" class="btn btn--primary">
+          Shop All Products
+        </a>
+        <a href="{{ collections['spring'].url }}" class="btn btn--secondary">
+          Spring Collection
+        </a>
+      </div>
+    </div>
+    <div class="seasonal-hero__image">
+      <img src="https://images.pexels.com/photos/1402787/pexels-photo-1402787.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop" 
+           alt="Seasonal landscape" 
+           loading="lazy">
+    </div>
+  </div>
+
+  <div class="seasonal-collections">
+    <div class="page-width">
+      <div class="seasonal-collections__header">
+        <h2 class="seasonal-collections__title">Shop by Season</h2>
+        <p class="seasonal-collections__description">
+          Each season brings unique needs and opportunities. Explore our curated collections 
+          designed specifically for every time of year.
+        </p>
+      </div>
+
+      <div class="seasonal-collections__grid">
+        {%- assign seasons = 'spring,summer,fall,winter' | split: ',' -%}
+        {%- for season in seasons -%}
+          {%- assign collection = collections[season] -%}
+          {%- if collection != blank -%}
+            <a href="{{ collection.url }}" class="seasonal-card seasonal-card--{{ season }}">
+              <div class="seasonal-card__content">
+                <div class="seasonal-card__icon">
+                  {%- case season -%}
+                    {%- when 'spring' -%}
+                      <svg class="icon icon-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                      </svg>
+                    {%- when 'summer' -%}
+                      <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2"/>
+                        <path d="M12 20v2"/>
+                        <path d="m4.93 4.93 1.41 1.41"/>
+                        <path d="m17.66 17.66 1.41 1.41"/>
+                        <path d="M2 12h2"/>
+                        <path d="M20 12h2"/>
+                        <path d="m6.34 17.66-1.41 1.41"/>
+                        <path d="m19.07 4.93-1.41 1.41"/>
+                      </svg>
+                    {%- when 'fall' -%}
+                      <svg class="icon icon-maple-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+                      </svg>
+                    {%- when 'winter' -%}
+                      <svg class="icon icon-snowflake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="2" x2="22" y1="12" y2="12"/>
+                        <line x1="12" x2="12" y1="2" y2="22"/>
+                        <path d="m20 16-4-4 4-4"/>
+                        <path d="m4 8 4 4-4 4"/>
+                        <path d="m16 4-4 4-4-4"/>
+                        <path d="m8 20 4-4 4 4"/>
+                      </svg>
+                  {%- endcase -%}
+                </div>
+                <h3 class="seasonal-card__title">{{ season | capitalize }}</h3>
+                <p class="seasonal-card__description">
+                  {%- case season -%}
+                    {%- when 'spring' -%}Fresh blooms and new beginnings
+                    {%- when 'summer' -%}Beach vibes and sunny days
+                    {%- when 'fall' -%}Cozy comfort and warm colors
+                    {%- when 'winter' -%}Snow-ready and holiday magic
+                  {%- endcase -%}
+                </p>
+                <span class="seasonal-card__cta">Shop Now</span>
+              </div>
+            </a>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="featured-products">
+    <div class="page-width">
+      <div class="featured-products__header">
+        <h2 class="featured-products__title">Featured Products</h2>
+        <p class="featured-products__description">
+          Handpicked favorites from our seasonal collections
+        </p>
+      </div>
+
+      <div class="featured-products__grid">
+        {%- for product in collections.all.products limit: 8 -%}
+          {% render 'card-product', card_product: product, media_aspect_ratio: 'adapt', show_secondary_image: true %}
+        {%- endfor -%}
+      </div>
+
+      <div class="featured-products__footer">
+        <a href="{{ collections.all.url }}" class="btn btn--primary">
+          View All Products
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="newsletter-section">
+    <div class="page-width">
+      <div class="newsletter-section__content">
+        <h2 class="newsletter-section__title">Stay in Season</h2>
+        <p class="newsletter-section__description">
+          Get notified about new seasonal arrivals, exclusive deals, and seasonal tips
+        </p>
+        {%- form 'customer', id: 'ContactFooter', class: 'newsletter-form' -%}
+          <input type="hidden" name="contact[tags]" value="newsletter">
+          <div class="newsletter-form__wrapper">
+            <input
+              type="email"
+              name="contact[email]"
+              class="newsletter-form__input"
+              placeholder="Enter your email"
+              required
+            >
+            <button type="submit" class="newsletter-form__button btn btn--primary">
+              Subscribe
+            </button>
+          </div>
+        {%- endform -%}
+      </div>
+    </div>
+  </div>
+{%- endpaginate -%}
